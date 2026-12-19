@@ -11,6 +11,8 @@ on:
       - 'folio-live.mjs'
       - 'folio-calendar-live.mjs'
       - 'folio-sync.py'
+      - 'folio-native.py'
+      - 'README.md'
       - '.github/workflows/publish-folio-pages.yml'
 
 permissions:
@@ -41,9 +43,12 @@ jobs:
           cp folio-live.mjs site/profile-live.mjs
           cp folio-calendar-live.mjs site/calendar-live.mjs
           python3 folio-sync.py --output site/data/profile.json
+          python3 folio-native.py folio-pages.html site/data/profile.json site/native
           touch site/.nojekyll
           test -s site/index.html
           test -s site/data/profile.json
+          test -s site/native/stats.svg
+          test -s site/native/calendar.svg
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
