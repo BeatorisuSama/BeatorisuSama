@@ -24,7 +24,7 @@
 <tr><td width="110"><b>司书</b></td><td>贝阿特麗絲，人称贝蒂。守着这座书库四百年的大精灵，如今的日常是整理 <b>Surge iOS</b> 的模块与配置</td></tr>
 <tr><td><b>魔法属性</b></td><td>阴属性 · 擅长把乱成一团的流量规则一条条归好位</td></tr>
 <tr><td><b>扉渡り</b></td><td>书库的门只为需要它的人打开。仓库里的东西也一样：用得上，才放进来</td></tr>
-<tr><td><b>魔法道具</b></td><td><img src="https://skillicons.dev/icons?i=js,nodejs,githubactions,apple,git,vscode&theme=light" height="34" alt="JavaScript、Node.js、GitHub Actions、Apple、Git、VS Code" /></td></tr>
+<tr><td><b>魔法道具</b></td><td><a href="https://developer.mozilla.org/zh-CN/docs/Web/JavaScript"><img src="https://skillicons.dev/icons?i=js&theme=light" width="34" height="34" alt="JavaScript 文档（MDN）" /></a> &#8202;<a href="https://nodejs.org/docs/latest/api/"><img src="https://skillicons.dev/icons?i=nodejs&theme=light" width="34" height="34" alt="Node.js 文档" /></a> &#8202;<a href="https://docs.github.com/zh/actions"><img src="https://skillicons.dev/icons?i=githubactions&theme=light" width="34" height="34" alt="GitHub Actions 文档" /></a> &#8202;<a href="https://developer.apple.com/documentation/"><img src="https://skillicons.dev/icons?i=apple&theme=light" width="34" height="34" alt="Apple Developer 文档" /></a> &#8202;<a href="https://git-scm.com/docs"><img src="https://skillicons.dev/icons?i=git&theme=light" width="34" height="34" alt="Git 文档" /></a> &#8202;<a href="https://code.visualstudio.com/docs"><img src="https://skillicons.dev/icons?i=vscode&theme=light" width="34" height="34" alt="Visual Studio Code 文档" /></a></td></tr>
 <tr><td><b>闲暇时</b></td><td>看动画、啃轻小说、偶尔出门旅行。至于推し——Re:ゼロ，这还用问吗</td></tr>
 </table>
 
