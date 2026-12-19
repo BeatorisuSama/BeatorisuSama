@@ -35,30 +35,34 @@ jobs:
           const weeks = result.data?.user?.contributionsCollection?.contributionCalendar?.weeks;
           if (result.errors?.length || !Array.isArray(weeks) || weeks.length < 50 || weeks.length > 54) throw new Error('No complete GitHub contribution calendar');
           const levels = ['NONE','FIRST_QUARTILE','SECOND_QUARTILE','THIRD_QUARTILE','FOURTH_QUARTILE'];
-          const colors = ['#A692AE','#D7A7CE','#CB82B6','#B25891','#8D3E72'];
-          const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+          const colors = ['#A692AE','#CBB5D8','#B781B6','#A95787','#835E21'];
+          const monthNames = Array.from({length:12},(_,i)=>(i+1)+'月');
           const W = 16 + weeks.length * 11;
-          const rect = (x,y,i) => '<rect x="'+x+'" y="'+y+'" width="8.5" height="8.5" rx="2" fill="'+colors[i]+'"'+(i === 0 ? ' fill-opacity=".28"' : '')+'/>';
+          const rect = (x,y,i) => '<rect class="tone'+i+'" x="'+x+'" y="'+y+'" width="8.8" height="8.8" rx="2.6" fill="'+colors[i]+'"'+(i === 0 ? ' fill-opacity=".28"' : '')+'/>';
           const label = (x,y,s) => '<text x="'+x+'" y="'+y+'">'+s+'</text>';
           const cells = [], labels = [];
           let lastMonth = '', lastLabelWeek = -10;
           for (const [x,week] of weeks.entries()) for (const day of week.contributionDays) {
             const y = day.weekday, level = levels.indexOf(day.contributionLevel);
             if (!/^\d{4}-\d{2}-\d{2}$/.test(day.date) || !Number.isInteger(y) || y < 0 || y > 6 || level < 0) throw new Error('Unexpected GitHub calendar cell');
-            cells.push(rect(8+x*11,24+y*11,level));
+            cells.push(rect(8+x*11,56+y*11,level));
             const m = day.date.slice(0,7);
             if (m !== lastMonth) {
-              if (x - lastLabelWeek >= 4 && x <= weeks.length-3) { labels.push(label(8+x*11,15,monthNames[Number(m.slice(5))-1])); lastLabelWeek=x; }
+              if (x - lastLabelWeek >= 4 && x <= weeks.length-3) { labels.push(label(8+x*11,47,monthNames[Number(m.slice(5))-1])); lastLabelWeek=x; }
               lastMonth=m;
             }
           }
           if (cells.length < 360 || cells.length > 371) throw new Error('Incomplete GitHub contribution days');
-          const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="124" viewBox="0 0 '+W+' 124" role="img" aria-label="GitHub contribution heatmap">' +
-            '<title>GitHub contribution heatmap</title><g fill="#876D89" font-family="system-ui,sans-serif" font-size="11">'+labels.join('')+label(W-120,113,'Less')+label(W-33,113,'More')+'</g>'+cells.join('')+colors.map((_,i)=>rect(W-89+i*10,105,i)).join('')+'</svg>\n';
+          const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="158" viewBox="0 0 '+W+' 158" role="img" aria-label="GitHub contribution heatmap">' +
+            '<title>GitHub contribution heatmap</title><defs><linearGradient id="folio"><stop stop-color="#FFE29A"/><stop offset=".52" stop-color="#F8BBD0"/><stop offset="1" stop-color="#B9C9F0"/></linearGradient></defs>' +
+            '<style>text{fill:#715D76}.folio-title{fill:#5B3A63}@media(prefers-color-scheme:dark){text{fill:#C8B8CB}.folio-title{fill:#F2CFE2}.tone1{fill:#745683}.tone2{fill:#A06A9F}.tone3{fill:#D08DB0}.tone4{fill:#FFE29A}}</style>' +
+            '<path d="M8 32H'+(W-8)+'" stroke="url(#folio)" stroke-width="1.5" opacity=".72"/>' +
+            '<g fill="#715D76" font-family="system-ui,sans-serif"><text class="folio-title" x="8" y="24" font-size="21" font-weight="600">贡献日历</text><g font-size="15">'+label(W-71,23,'过去一年')+labels.join('')+label(W-122,148,'少')+label(W-21,148,'多')+'</g></g>' +
+            cells.join('')+colors.map((_,i)=>rect(W-98+i*13,140,i)).join('')+'</svg>\n';
           const repo = '/repos/' + env.GITHUB_REPOSITORY;
           const branch = 'contribution-heatmap';
           if (!await api(repo + '/git/ref/heads/' + branch, 'GET', undefined, [404])) await api(repo + '/git/refs','POST',{ref:'refs/heads/'+branch,sha:env.GITHUB_SHA});
-          const path = repo + '/contents/contribution-heatmap.svg';
+          const path = repo + '/contents/contribution-heatmap-folio.svg';
           const old = await api(path + '?ref=' + branch, 'GET', undefined, [404]);
           const content = Buffer.from(svg).toString('base64');
           if (old?.content?.replace(/\s/g,'') !== content) await api(path,'PUT',{branch,message:'Refresh contribution heatmap',content,...(old ? {sha:old.sha} : {})});
