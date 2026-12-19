@@ -10,6 +10,8 @@
 <img src="https://img.shields.io/badge/%E8%81%8C%E4%BD%8D-%E7%A6%81%E4%B9%A6%E5%BA%93%E5%8F%B8%E4%B9%A6-FFE29A?style=flat-square&labelColor=5B3A63" alt="职位：禁书库司书" />
 <img src="https://img.shields.io/badge/%E4%B8%93%E7%B2%BE-Surge%20iOS-B9C9F0?style=flat-square&labelColor=5B3A63" alt="专精：Surge iOS" />
 
+<p><a href="https://beatorisusama.github.io/BeatorisuSama/"><strong>✦ 打开完整版禁書庫</strong></a></p>
+
 <sub><a href="#-司书档案">司书档案</a> · <a href="#-藏书目录">藏书目录</a> · <a href="#-禁书库守则">守则</a> · <a href="#-借阅记录">借阅记录</a> · <a href="#-敲门须知">敲门须知</a></sub>
 
 </div>
