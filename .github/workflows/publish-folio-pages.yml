@@ -3,6 +3,8 @@ name: Publish Folio Pages
 on:
   workflow_dispatch:
   schedule:
+    - cron: '0-55/5 0-13,15-23 * * *'
+    - cron: '5-55/5 14 * * *'
     - cron: '0 14 * * *'
   push:
     branches: [main]
@@ -12,6 +14,8 @@ on:
       - 'folio-calendar-live.mjs'
       - 'folio-sync.py'
       - 'folio-native.py'
+      - 'folio-refresh.py'
+      - 'folio-tiles.zip'
       - 'README.md'
       - '.github/workflows/publish-folio-pages.yml'
 
@@ -35,22 +39,46 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/configure-pages@v5
-      - name: Verify and stage public files only
+      - name: Check the latest public update, or run the nightly full sync
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
           mkdir -p site/data
+          if [[ "$EVENT_NAME" == schedule && "$EVENT_SCHEDULE" != "0 14 * * *" ]]; then
+            python3 folio-refresh.py --output site/data/profile.json
+          else
+            python3 folio-sync.py --output site/data/profile.json
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/configure-pages@v5
+        if: steps.plan.outputs.changed == 'true'
+      - name: Verify and stage public files only
+        if: steps.plan.outputs.changed == 'true'
+        run: |
           cp folio-pages.html site/index.html
           cp folio-live.mjs site/profile-live.mjs
           cp folio-calendar-live.mjs site/calendar-live.mjs
-          python3 folio-sync.py --output site/data/profile.json
           python3 folio-native.py folio-pages.html site/data/profile.json site/native
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import re
+          with ZipFile('folio-tiles.zip') as z:
+              names = z.namelist()
+              assert len(names) == len(set(names)) == 32 and all(re.fullmatch(r'[a-z0-9-]+\.(png|svg)', n) for n in names)
+              assert sum(i.file_size for i in z.infolist()) < 4000000
+              z.extractall(Path('site/assets/folio'))
+          PY
           touch site/.nojekyll
-          test -s site/index.html
-          test -s site/data/profile.json
           test -s site/native/stats.svg
           test -s site/native/calendar.svg
+          test -s site/assets/folio/hero-dark.png
       - uses: actions/upload-pages-artifact@v3
+        if: steps.plan.outputs.changed == 'true'
         with:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v5
+        if: steps.plan.outputs.changed == 'true'
