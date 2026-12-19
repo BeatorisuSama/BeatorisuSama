@@ -68,10 +68,7 @@
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=BeatorisuSama&layout=compact&locale=cn&hide_border=true&bg_color=00000000&title_color=D6457F&text_color=5B3A63&icon_color=C9971C" alt="常用语言" height="170" />
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BeatorisuSama/BeatorisuSama/output/snake-dark.svg" />
-  <img src="https://raw.githubusercontent.com/BeatorisuSama/BeatorisuSama/output/snake.svg" width="100%" alt="在借阅记录上游走的贪吃蛇" />
-</picture>
+<a href="https://github.com/BeatorisuSama#js-contribution-activity-description">查看 GitHub 贡献热力图</a>
 </div>
 
 ## 🚪 敲门须知
