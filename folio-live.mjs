@@ -43,13 +43,15 @@ function validDays(d) {
 }
 export function normalize(d,{seed=false}={}) {
   const t = instant(d?.updatedAt);
+  const statsUpdatedAt = d?.statsUpdatedAt ?? d?.updatedAt;
+  if (!Number.isFinite(instant(statsUpdatedAt)) || instant(statsUpdatedAt) > t) return null;
   if (!Number.isFinite(t) || !d?.stats || !fields.every(k => number(d.stats[k]))) return null;
   const stats = Object.fromEntries(fields.map(k=>[k,d.stats[k]]));
   const days = seed ? null : validDays(d.days);
   if (!seed && (!days || days.reduce((sum,x)=>sum+x.count,0)!==stats.publicContributions)) return null;
   const latest = validLatest(d.latest);
   if (!seed && instant(latest?.when) > t + 1000) return null;
-  return {updatedAt:d.updatedAt,stats,days,latest};
+  return {updatedAt:d.updatedAt,statsUpdatedAt,stats,days,latest};
 }
 export const newer = (a,b) => !!a && (!b || instant(a.updatedAt) > instant(b.updatedAt));
 const formatTime = when => new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'})
@@ -62,7 +64,7 @@ function updateStats(d) {
   const badge = document.querySelector('[data-profile-star]');
   if (badge) badge.textContent = String(d.stats.moduleStars);
   const status = document.querySelector('[data-profile-date]');
-  if (status) status.textContent = 'GitHub 公开数据 · ' + formatTime(d.updatedAt);
+  if (status) status.textContent = 'GitHub 公开数据 · ' + formatTime(d.statsUpdatedAt);
 }
 function updateLatest(d) {
   const root = document.querySelector('.recent-update');

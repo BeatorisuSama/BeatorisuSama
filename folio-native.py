@@ -106,7 +106,7 @@ def export(html_path,json_path,out):
         raise ValueError('Invalid stats')
     if latest['repo'] not in REPOS or not re.fullmatch(r'[a-f0-9]{40}',latest['sha']) or not isinstance(latest['title'],str):
         raise ValueError('Invalid public commit')
-    for k,v in [('updatedAt',original['updatedAt']),('latest.when',latest['when'])]:
+    for k,v in [('updatedAt',original['updatedAt']),('statsUpdatedAt',original.get('statsUpdatedAt',original['updatedAt'])),('latest.when',latest['when'])]:
         if not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?Z',v):raise ValueError('Invalid '+k)
         datetime.fromisoformat(v.replace('Z','+00:00'))
     assets={}
@@ -129,7 +129,7 @@ def export(html_path,json_path,out):
         add(e,'text',{'x':22,'y':y,'class':'body'},l)
         add(e,'text',{'x':538,'y':y,'class':'value','text-anchor':'end'},str(stats[STAT_FIELDS[i]]))
         if i!=3:add(e,'line',{'x1':22,'x2':538,'y1':y+12,'y2':y+12,'class':'divider'})
-    add(e,'text',{'x':22,'y':205,'class':'minor'},'核对日期 · '+cn_date(original['updatedAt']))
+    add(e,'text',{'x':22,'y':205,'class':'minor'},'核对日期 · '+cn_date(original.get('statsUpdatedAt',original['updatedAt'])))
     assets['stats.svg']=e
     title=' '.join(latest['title'].split())
     title=''.join(c for c in title if unicodedata.category(c) not in ('Cc','Cf','Cs'))
