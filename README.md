@@ -81,7 +81,8 @@
 
 <br />
 
-<img src="https://count.getloli.com/@BeatorisuSama?theme=moebooru" alt="禁书库来访人数" />
+<!-- Keep the original Moe Counter ID if the GitHub username changes. -->
+<sub>✧ 来访印记</sub>&nbsp;&nbsp;<img src="https://count.getloli.com/@BeatriceArchive?theme=sketch-1&amp;padding=0&amp;pixelated=0" height="21" align="middle" alt="禁書庫来访计数" />
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:B9C9F0,50:F8BBD0,100:FFE29A&height=120&section=footer&text=%E7%9C%8B%E5%AE%8C%E8%AE%B0%E5%BE%97%E6%8A%8A%E4%B9%A6%E6%94%BE%E5%9B%9E%E5%8E%9F%E4%BD%8D%E5%93%A6&fontSize=18&fontColor=5B3A63&fontAlignY=70" width="100%" alt="看完记得把书放回原位哦" />
 
