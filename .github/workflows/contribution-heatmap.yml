@@ -41,14 +41,14 @@ jobs:
           const rect = (x,y,i) => '<rect class="tone'+i+'" x="'+x+'" y="'+y+'" width="8.8" height="8.8" rx="2.6" fill="'+colors[i]+'"'+(i === 0 ? ' fill-opacity=".28"' : '')+'/>';
           const label = (x,y,s) => '<text x="'+x+'" y="'+y+'">'+s+'</text>';
           const cells = [], labels = [];
-          let lastMonth = '', lastLabelWeek = -10;
+          let lastMonth = '';
           for (const [x,week] of weeks.entries()) for (const day of week.contributionDays) {
             const y = day.weekday, level = levels.indexOf(day.contributionLevel);
             if (!/^\d{4}-\d{2}-\d{2}$/.test(day.date) || !Number.isInteger(y) || y < 0 || y > 6 || level < 0) throw new Error('Unexpected GitHub calendar cell');
             cells.push(rect(8+x*11,56+y*11,level));
             const m = day.date.slice(0,7);
             if (m !== lastMonth) {
-              if (x - lastLabelWeek >= 4 && x <= weeks.length-3) { labels.push(label(8+x*11,47,monthNames[Number(m.slice(5))-1])); lastLabelWeek=x; }
+              if (day.date.endsWith('-01') && x <= weeks.length-2) labels.push(label(8+x*11,47,monthNames[Number(m.slice(5))-1]));
               lastMonth=m;
             }
           }
