@@ -2,7 +2,7 @@ name: 更新贡献热力图
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 2 * * *'
+    - cron: '0 14 * * *' # 22:00 Asia/Shanghai
   push:
     branches: [main]
     paths: ['.github/workflows/contribution-heatmap.yml']
