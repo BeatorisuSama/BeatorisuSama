@@ -68,7 +68,7 @@
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=BeatorisuSama&layout=compact&locale=cn&hide_border=true&bg_color=00000000&title_color=D6457F&text_color=5B3A63&icon_color=C9971C" alt="常用语言" height="170" />
 </picture>
 
-<a href="https://github.com/BeatorisuSama#js-contribution-activity-description">查看 GitHub 贡献热力图</a>
+<a href="https://github.com/BeatorisuSama#js-contribution-activity-description"><img src="https://raw.githubusercontent.com/BeatorisuSama/BeatorisuSama/contribution-heatmap/contribution-heatmap.svg" width="600" alt="GitHub 贡献热力图 · 过去一年" /></a>
 </div>
 
 ## 🚪 敲门须知
