@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FFE29A,50:F8BBD0,100:B9C9F0&height=210&section=header&text=%E7%A6%81%E6%9B%B8%E5%BA%AB%20%C2%B7%20BeatorisuSama&fontSize=40&fontColor=5B3A63&fontAlignY=36&desc=%E5%A4%A7%E7%B2%BE%E7%81%B5%E8%B4%9D%E8%92%82%E7%9A%84%20Surge%20%E8%97%8F%E4%B9%A6%E9%98%81&descSize=17&descAlignY=58&descColor=5B3A63&animation=fadeIn" width="100%" alt="禁書庫 · BeatorisuSama" />
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="https://beatorisusama.github.io/BeatorisuSama/native/header-still.svg" /><img src="https://beatorisusama.github.io/BeatorisuSama/native/header.svg" width="100%" alt="禁書庫 · BeatorisuSama" /></picture>
 
 <a href="https://github.com/BeatorisuSama"><img src="https://avatars.githubusercontent.com/u/308807501?v=4" width="112" alt="贝蒂" /></a>
 
@@ -47,17 +47,15 @@
 ## 📈 借阅记录
 
 <!-- folio-native-data:start -->
-**GitHub 公开数据** · 近一年贡献 **56** ／ 模块库主分支提交 **93** ／ 获星 **3** ／ 分叉 **0**
-
-<sub>12 月 19 日同步 · 采用 GitHub 公开数据，不含第三方评级。</sub>
-
-**最近更新** · 12 月 19 日 · 个人主页
-
-GitHub 个人主页现在直接展示公开统计、更新和贡献日历。 [查看公开更新记录](https://github.com/BeatorisuSama/BeatorisuSama/commits/main/README.md)
+<div align="center">
+<img src="https://beatorisusama.github.io/BeatorisuSama/native/stats.svg" width="560" alt="GitHub 公开统计：贡献、模块库主分支提交、获星、分叉；按北京时间每日同步" />
+<br />
+<a href="https://beatorisusama.github.io/BeatorisuSama/#record"><img src="https://beatorisusama.github.io/BeatorisuSama/native/recent.svg" width="560" alt="最近更新：仅展示最新一条公开更新" /></a>
+</div>
 <!-- folio-native-data:end -->
 
 <div align="center">
-<a href="https://github.com/BeatorisuSama#js-contribution-activity-description"><img src="https://raw.githubusercontent.com/BeatorisuSama/BeatorisuSama/contribution-heatmap/contribution-heatmap-folio.svg" width="600" alt="GitHub 贡献热力图 · 过去一年" /></a>
+<a href="https://github.com/BeatorisuSama#js-contribution-activity-description"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://beatorisusama.github.io/BeatorisuSama/native/calendar-still.svg" /><img src="https://beatorisusama.github.io/BeatorisuSama/native/calendar.svg" width="360" alt="GitHub 贡献热力图 · 过去一年" /></picture></a>
 </div>
 
 ## 🚪 敲门须知
@@ -71,8 +69,8 @@ GitHub 个人主页现在直接展示公开统计、更新和贡献日历。 [�
 <br />
 
 <!-- Keep the original Moe Counter ID if the GitHub username changes. -->
-<sub>✧ 来访印记</sub>&nbsp;&nbsp;<img src="https://count.getloli.com/@BeatriceArchive?theme=sketch-1&amp;padding=0&amp;pixelated=0" height="21" align="middle" alt="禁書庫来访计数" />
+<sub>✧ 来访印记</sub>&nbsp;&nbsp;<img src="https://count.getloli.com/@BeatriceArchive?theme=sketch-1&amp;padding=0&amp;pixelated=0" height="21" align="middle" alt="禁書庫来访计数" /> <sub>图片请求计数</sub>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:B9C9F0,50:F8BBD0,100:FFE29A&height=120&section=footer&text=%E7%9C%8B%E5%AE%8C%E8%AE%B0%E5%BE%97%E6%8A%8A%E4%B9%A6%E6%94%BE%E5%9B%9E%E5%8E%9F%E4%BD%8D%E5%93%A6&fontSize=18&fontColor=5B3A63&fontAlignY=70" width="100%" alt="看完记得把书放回原位哦" />
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="https://beatorisusama.github.io/BeatorisuSama/native/footer-still.svg" /><img src="https://beatorisusama.github.io/BeatorisuSama/native/footer.svg" width="100%" alt="看完记得把书放回原位哦" /></picture>
 
 </div>
