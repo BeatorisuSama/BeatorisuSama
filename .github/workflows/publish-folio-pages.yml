@@ -1,0 +1,51 @@
+name: Publish Folio Pages
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 14 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'folio-pages.html'
+      - 'folio-live.mjs'
+      - 'folio-calendar-live.mjs'
+      - 'folio-sync.py'
+      - '.github/workflows/publish-folio-pages.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: folio-pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Verify and stage public files only
+        run: |
+          mkdir -p site/data
+          cp folio-pages.html site/index.html
+          cp folio-live.mjs site/profile-live.mjs
+          cp folio-calendar-live.mjs site/calendar-live.mjs
+          python3 folio-sync.py --output site/data/profile.json
+          touch site/.nojekyll
+          test -s site/index.html
+          test -s site/data/profile.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5
