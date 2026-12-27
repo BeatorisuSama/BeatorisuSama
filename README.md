@@ -101,3 +101,19 @@ I’m BeatorisuSama. I watch anime, read light novels, and share tools I actuall
 
 </div>
 
+
+<details>
+<summary>📖 公开项目与主页维护说明</summary>
+
+**禁書庫｜BeatorisuSama** 是本账号的 GitHub 个人主页。
+
+- 公开项目：[Beatrice Surge Modules](https://github.com/BeatorisuSama/Beatrice-Surge-Modules)，仅公开合法模块、文档和验证记录。
+- 实时展示入口：[公开书库展示](https://beatorisusama.github.io/BeatorisuSama/)；贡献以 [GitHub 官方贡献记录](https://github.com/BeatorisuSama#js-contribution-activity-description) 为准。访客无需额外账号。
+- 维护源码：`folio-calendar-live.mjs`、`folio-live.mjs`、`folio-native.py`、`folio-pages.html`、`folio-refresh.py`、`folio-sync.py`、`folio-tiles.zip`，以及 `.github/workflows/`。
+- 保留现有四语书写字体、顶部与底部自然流动、官方贡献日历、最新一条公开更新和来访计数口径。来访计数记录图片请求，不等于独立访客；勿更换统计键导致历史清零。
+- 当前三个工作流文件为 `contribution-heatmap.yml`、`publish-folio-pages.yml`、`snake.yml`。历史蛇形动效不是现行主页需求，不主动重新启用；当前远端配置的手动触发及真实 Pages 发布是否成功要分别核回执。
+- 维护只使用公开活动和公开源码；不在主页写入私有仓库、真实订阅、节点、Cookie、账号凭据或内部运营记录。
+
+最后整理：2026-12-27。
+
+</details>
